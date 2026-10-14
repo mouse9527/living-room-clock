@@ -28,14 +28,19 @@
     display: block; width: .075em; height: .075em; border-radius: 50%;
     background: var(--fg); opacity: .55;
   }
+  #time .mm { display: inline-flex; align-items: baseline; }
   #time .sec {
     font-size: .32em; color: var(--dim); margin-left: .12em;
     width: 1.25em; text-align: left;
   }
   #date { margin-top: 2.2vw; font-size: 3.6vw; color: var(--dim); letter-spacing: .12em; }
+  /* Portrait: stack hours over minutes so the digits can stay large. */
   @media (orientation: portrait) {
-    #time { font-size: 24vw; }
-    #date { font-size: 5vw; }
+    #time { font-size: 48vw; flex-direction: column; align-items: center; line-height: .9; }
+    #time .colon { display: none; }
+    /* Too narrow for seconds beside stacked digits. */
+    #time .sec { display: none; }
+    #date { margin-top: 6vw; font-size: 4.2vw; letter-spacing: .06em; }
   }
 </style>
 </head>
@@ -68,8 +73,10 @@
   function render() {
     const d = new Date();
     document.getElementById("time").innerHTML =
-      pad(d.getHours()) + '<span class="colon"><i></i><i></i></span>' + pad(d.getMinutes()) +
-      '<span class="sec">' + pad(d.getSeconds()) + '</span>';
+      '<span class="hh">' + pad(d.getHours()) + '</span>' +
+      '<span class="colon"><i></i><i></i></span>' +
+      '<span class="mm">' + pad(d.getMinutes()) +
+      '<span class="sec">' + pad(d.getSeconds()) + '</span></span>';
     let l = "";
     try { l = "  ·  农历" + lunarText(d); } catch (e) {}
     document.getElementById("date").textContent =
