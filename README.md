@@ -22,3 +22,12 @@ adb install -r living-room-clock.apk
 
 Android 14 不允许 App 在开机广播里拉起界面，所以开机自启由设备上的 Magisk 模块负责：
 开机完成后执行 `am start -n com.mouse.clock/.ClockActivity`。
+
+## 签名
+
+Release 包用固定密钥签名，CI 从仓库 Secrets 读取：
+
+- `SIGNING_KEYSTORE_BASE64`：PKCS12 keystore 的 base64（alias `clock`）
+- `SIGNING_PASSWORD`：keystore 与 key 的密码
+
+没有这两个 Secret 时退回 debug 签名，此时升级可能需要先卸载。
