@@ -4,9 +4,9 @@
 
 - 黑底大字，时:分 + 小号秒，下方一行日期、星期和农历
 - 强制横屏（支持左右翻转）、隐藏状态栏和导航栏、保持屏幕常亮
-- 锁屏状态下也能显示，开机后自动打开
+- 锁屏状态下也能显示
 - 每 5 分钟轻微挪动位置，防止残影
-- 只申请开机广播权限，不联网；界面在 `app/src/main/assets/clock.html`
+- 不申请任何权限，不联网；界面在 `app/src/main/assets/clock.html`
 
 ## 构建
 
@@ -17,3 +17,8 @@
 ```sh
 adb install -r living-room-clock.apk
 ```
+
+## 开机自启
+
+Android 14 不允许 App 在开机广播里拉起界面，所以开机自启由设备上的 Magisk 模块负责：
+开机完成后执行 `am start -n com.mouse.clock/.ClockActivity`。
